@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Design System: Elite Typographic (No LinkedIn) ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surface & Background */
+  --color-surface: #F9F8F6;
+  --color-surface-alt: #F2EFEA;
+  --color-on-surface: #1A1A1A;
+  --color-primary: #C85A32;
+  --color-border-sand: #E5E0D8;
+
+  /* Shadow */
+  --shadow-terracotta: 0 8px 30px rgba(200, 90, 50, 0.05);
+
+  /* Typography */
+  --font-headline: "Playfair Display", serif;
+  --font-body: "Lato", sans-serif;
+  --font-label: "Lato", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Global Resets ─── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(200, 90, 50, 0.2);
+  color: #C85A32;
+}
+
+/* ═══════════════════════════════════════════
+   Phase 1(b): Editorial Paper Grain
+   Fixed pseudo-element with SVG noise texture
+   ═══════════════════════════════════════════ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ─── Material Symbols ─── */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+
+/* ─── Editorial Utilities ─── */
+.serif-italic {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+}
+
+.text-huge {
+  font-size: clamp(4rem, 8vw, 8rem);
+}
+
+/* ─── Connect Dropdown ─── */
+.connect-dropdown {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.connect-wrapper:hover .connect-dropdown,
+.connect-wrapper:focus-within .connect-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ─── GSAP Stacking Timeline Cards ─── */
+.timeline-stack-wrapper {
+  position: relative;
+}
+
+.timeline-card {
+  position: relative;
+  will-change: transform, opacity, filter;
+  transition: box-shadow 0.4s ease;
+  z-index: var(--card-z, 1);
+}
+
+.timeline-card.is-pinned {
+  box-shadow: 0 20px 40px rgba(26, 26, 26, 0.06);
+}
+
+/* ─── Lenis ─── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ═══════════════════════════════════════════
+   Phase 2(a): Difference Cursor — Desktop Only
+   Hidden default cursor + custom dot
+   ═══════════════════════════════════════════ */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+              height 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.custom-cursor.is-hovering {
+  width: 48px;
+  height: 48px;
+}
+
+/* ═══════════════════════════════════════════
+   Phase 2(c): Elastic Guitar String SVG Dividers
+   ═══════════════════════════════════════════ */
+.guitar-string-divider {
+  display: block;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+
+.guitar-string-divider path {
+  fill: none;
+  stroke: var(--color-border-sand);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ═══════════════════════════════════════════
+   Phase 1(a): Cinematic Hero Reveal
+   Initial hidden state (GSAP animates IN)
+   ═══════════════════════════════════════════ */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* ═══════════════════════════════════════════
+   Phase 3: Velocity Scroll Skew — Responsive
+   ═══════════════════════════════════════════ */
+.skew-on-scroll {
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
